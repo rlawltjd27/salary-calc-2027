@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>한 줄씩 — 숏폼 자막 나누기 · Pipeline Lab</title>
 <meta name="description" content="대본을 붙여넣으면 읽는 속도에 맞춰 숏폼 자막을 나눠 줍니다. 큐·줄바꿈·타임코드를 만들고 SRT로 내려받습니다. 브라우저에서 바로 실행되고 대본은 서버로 보내지 않습니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2317150f'/%3E%3Crect x='6' y='13' width='20' height='2.5' fill='%23f6f4ef'/%3E%3Crect x='6' y='18.5' width='13' height='2.5' fill='%23f6f4ef'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://rlawltjd27.github.io/salary-calc-2027/cue/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="한 줄씩 — 숏폼 자막 나누기">
@@ -494,7 +495,7 @@
         if (len > maxChars) break;
         var slack = maxChars - len;
         var cost = slack * slack + dp[j + 1];
-        if (j < n - 1 && BREAK_AFTER.test(words[j])) cost -= 10; // 쉼표·마침표 뒤를 살짝 선호
+        if (j < n - 1 && BREAK_AFTER.test(words[j])) cost -= 20; // 쉼표·마침표 뒤에서 끊는 쪽을 선호
         if (cost < dp[i]) { dp[i] = cost; next[i] = j + 1; }
       }
     }
