@@ -491,7 +491,7 @@
       next[i] = i + 1;
       var len = 0;
       for (var j = i; j < n; j++) {
-        len += countChars(words[j]) + (j > i ? 1 : 0);
+        len += countChars(words[j]); // 공백은 세지 않는다(화면 표시 자수와 같은 기준)
         if (len > maxChars) break;
         var slack = maxChars - len;
         var cost = slack * slack + dp[j + 1];
